@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Brand | Workshops & Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-logo">Katarzyna Malinowska</div>
+    <nav class="main-nav">
+      <a href="#about">About Me</a>
+      <a href="#workshops">Group Workshops</a>
+      <a href="#calendar">Booking Calendar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Creative Coaching & Workshop Leader</p>
+        <h1>Build skills, grow confidence, and lead with clarity.</h1>
+        <p>Interactive group sessions and personal booking tools for creative professionals who want to upskill with practical learning.</p>
+        <a class="btn btn-primary" href="#workshops">Explore Workshops</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://via.placeholder.com/700x420?text=Hero+Placeholder" alt="Hero placeholder image" />
+      </div>
+    </section>
+
+    <section id="about" class="section-panel about-panel">
+      <div class="section-heading">
+        <span>About Me</span>
+        <h2>Passionate facilitator, designer, and educator.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="profile-card">
+          <img src="https://via.placeholder.com/300?text=Profile+Photo" alt="Profile placeholder image" />
+        </div>
+        <div class="bio-copy">
+          <p>Hi, I’m Alex — a workshop facilitator who combines design thinking, storytelling, and strategy to help teams unlock innovation. I create immersive sessions for individuals and groups that leave participants inspired and equipped to act.</p>
+          <ul class="bio-list">
+            <li>10+ years coaching creative teams</li>
+            <li>Hands-on workshop design</li>
+            <li>Focus on empathy, clarity, and results</li>
+          </ul>
+          <div class="social-links">
+            <a href="#">LinkedIn</a>
+            <a href="#">Instagram</a>
+            <a href="#">Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workshops" class="section-panel workshops-panel">
+      <div class="section-heading">
+        <span>Group Workshops</span>
+        <h2>Choose the workshop that fits your growth path.</h2>
+      </div>
+      <div class="cards-grid" id="workshopCards"></div>
+    </section>
+
+    <section id="calendar" class="section-panel calendar-panel">
+      <div class="section-heading">
+        <span>Booking Calendar</span>
+        <h2>Pick a date to preview available sessions.</h2>
+      </div>
+      <div class="calendar-layout">
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button id="prevMonth" aria-label="Previous month">‹</button>
+            <h3 id="monthLabel"></h3>
+            <button id="nextMonth" aria-label="Next month">›</button>
+          </div>
+          <div class="weekday-row">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="date-grid" id="calendarGrid"></div>
+        </div>
+        <aside class="preview-panel" id="previewPanel">
+          <div class="preview-header">
+            <h3>Selected Date</h3>
+            <p id="selectedDateText">Choose a date to see slots.</p>
+          </div>
+          <div class="slot-list" id="timeSlots"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal">×</button>
+      <h2 id="modalTitle">Book your session</h2>
+      <p id="modalDescription">Confirm a workshop and time slot below.</p>
+      <form id="bookingForm">
+        <div class="form-row">
+          <label for="workshopSelect">Workshop</label>
+          <select id="workshopSelect" required></select>
+        </div>
+        <div class="form-row">
+          <label for="nameInput">Your Name</label>
+          <input id="nameInput" type="text" placeholder="First and last name" required />
+        </div>
+        <div class="form-row">
+          <label for="emailInput">Email Address</label>
+          <input id="emailInput" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-row">
+          <label for="timeInput">Time Slot</label>
+          <input id="timeInput" type="text" readonly />
+        </div>
+        <button class="btn btn-primary" type="submit">Confirm Booking</button>
+      </form>
+      <p class="form-note" id="formNote"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
